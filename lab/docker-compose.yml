@@ -1,0 +1,31 @@
+version: "3.8"
+
+networks:
+  zap-net:
+    driver: bridge
+
+services:
+  zap:
+    image: owasp/zap2docker-stable:2.15.0
+    container_name: zap-proxy
+    ports:
+      - "8080:8080"
+    networks:
+      - zap-net
+    command: zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -config api.key=changeme
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/JSON/core/view/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  juiceshop:
+    image: bkimminich/juice-shop:latest
+    container_name: juiceshop
+    ports:
+      - "3000:3000"
+    networks:
+      - zap-net
+    depends_on:
+      zap:
+        condition: service_healthy

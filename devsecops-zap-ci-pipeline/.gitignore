@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Reports
+reports/*.xml
+reports/*.html
+reports/*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Terraform
+lab/terraform/.terraform/
+lab/terraform/*.tfstate
+lab/terraform/*.tfstate.backup
+
+# Python packaging
+dist/
+build/
+*.egg-info/
+
+# Env files
+.env
+.env.local
+
+# Zip
+devsecops-zap-ci-pipeline.zip
